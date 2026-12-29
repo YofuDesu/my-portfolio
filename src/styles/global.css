@@ -1,39 +1,31 @@
-
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
-
-@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
-
 @import "~nes.css/css/nes.min.css";
-
-/* -------------------------
-   COLOR PALETTE
--------------------------- */
-
-
-:root {
-  /* Forest RPG palette */
-  --cream: #e8eddf;
-  --light-pink: #c5d5b5;
-  --pink: #91a982;
-  --purple: #526b4f;
-  --dark-purple: #243b2a;
-  --lavender: #a9bd91;
-  --text: #263b2c;
-  --white: #f5f7ef;
-
-  /* Additional forest colors */
-  --forest: #172d21;
-  --deep-green: #1e3a2a;
-  --moss: #617c4b;
-  --sage: #a8b99a;
-  --gold: #d5b66b;
-  --wood: #725b3e;
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../fonts/press-start-2p.woff2") format("woff2");
+  font-display: swap;
 }
-
+@font-face {
+  font-family: VT323;
+  src: url("../fonts/vt323.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --cream: #e8eddf;
+  --paper: #f7f8ee;
+  --sage: #c5d5b5;
+  --pink: #91a982;
+  --forest: #172d21;
+  --ink: #243b2a;
+  --moss: #47603e;
+  --gold: #e5c16c;
+  --bronze: #735215;
+  --edge: 3px solid var(--ink);
+  --pixel: "Press Start 2P", monospace;
+  --gap: clamp(12px, 1.5vw, 20px);
+}
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   background-color: var(--forest);
@@ -43,1326 +35,1452 @@ body {
     linear-gradient(45deg, transparent 75%, #203a2b 75%),
     linear-gradient(-45deg, transparent 75%, #203a2b 75%);
   background-size: 24px 24px;
-  color: var(--text);
-  font-family: "VT323", monospace;
-  font-size: 22px;
+  color: var(--ink);
+  font:
+    22px/1.23 VT323,
+    monospace;
 }
-
-/* -------------------------
-   MAIN GAME CONTAINER
--------------------------- */
-
-.game-page {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 16px;
+button,
+a {
+  touch-action: manipulation;
 }
-
-.game-container {
-  width: 100%;
-  max-width: 1050px;
-  background: var(--cream);
-  border: 5px solid var(--dark-purple);
-  box-shadow: 10px 10px 0 rgba(68, 51, 84, 0.25);
-  padding: 24px;
+button {
+  font: inherit;
+  color: inherit;
 }
-
-/* -------------------------
-   HEADER
--------------------------- */
-
-.game-header {
-  background: var(--dark-purple);
-  color: var(--cream);
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+a {
+  color: var(--ink);
 }
-
-.eyebrow {
-  font-family: "Press Start 2P", monospace;
-  font-size: 9px;
-  line-height: 1.8;
-  color: var(--gold);
-  margin: 0 0 12px;
+:is(button, a):focus-visible {
+  outline: 3px solid #0850af;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
 }
-
-.game-header h1 {
-  font-family: "Press Start 2P", monospace;
-  font-size: clamp(13px, 2vw, 19px);
-  line-height: 1.8;
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
   margin: 0;
 }
-
+h1,
+h2,
+h3,
+h4,
+.eyebrow,
+.stat-label,
+.skill-info,
+.contact-name,
+.inventory-item-name {
+  font: normal 11px/1.65 var(--pixel);
+}
+h2 {
+  font-size: 14px;
+}
+h4,
+.eyebrow,
+.stat-label,
+.skill-info,
+.contact-name {
+  font-size: 10px;
+}
+.eyebrow {
+  color: var(--bronze);
+}
+.game-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 2vh, 28px) clamp(10px, 2vw, 28px);
+}
+.game-container {
+  width: min(100%, 1060px);
+  min-width: 0;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  outline: 2px solid var(--pink);
+  box-shadow: 7px 7px #0e2118;
+  padding: var(--gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.game-header,
+.window-bar,
+.guild-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.game-header {
+  padding: 16px 22px;
+  background: var(--ink) url("../images/forest.svg") no-repeat right bottom /
+    auto 100%;
+  border-bottom: 4px solid var(--gold);
+}
+.game-header .eyebrow,
+.window-bar .eyebrow,
+.guild-status .eyebrow {
+  color: var(--gold);
+}
+.game-header h1 {
+  font-size: clamp(13px, 1.6vw, 19px);
+  margin-top: 6px;
+}
 .level-badge.nes-badge {
-  position: relative;
-  font-family: "Press Start 2P", monospace;
-  font-size: 12px;
-  top: 15px;
+  font: 12px var(--pixel);
+  flex: none;
+  margin: 0;
+  width: 105px;
+}
+.level-badge.nes-badge span.is-warning {
+  color: var(--ink);
   white-space: nowrap;
 }
-
-.level-badge.nes-badge span {
-  background-color: var(--gold);
-  color: var(--dark-purple);
-}
-
-/* -------------------------
-   DASHBOARD
--------------------------- */
-
 .dashboard {
   display: grid;
-  grid-template-columns: 0.9fr 1.5fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--gap);
 }
-
-/* -------------------------
-   PROFILE PANEL
--------------------------- */
-
+.profile-panel,
+.stats-panel,
+.project-card,
+.skill-details {
+  min-width: 0;
+  background: var(--paper);
+  border: var(--edge);
+  padding: clamp(15px, 1.8vw, 24px);
+  box-shadow: 3px 3px var(--pink);
+}
 .profile-panel {
-  background: #dce7d2;
-  border: 3px solid var(--dark-purple);
-  padding: 22px;
   text-align: center;
+  background: #dce7d2;
 }
-
 .avatar-frame {
-  width: 155px;
-  height: 155px;
-  margin: 0 auto 20px;
+  width: clamp(100px, 15vh, 150px);
+  aspect-ratio: 1;
+  margin: 4px auto 16px;
+  border: 5px solid var(--ink);
+  outline: 3px solid var(--gold);
+  box-shadow: 0 0 0 6px var(--moss);
   border-radius: 50%;
   overflow: hidden;
-  border: 6px solid var(--dark-purple);
-  outline: 5px solid var(--pink);
-  background: var(--cream);
-  box-shadow: 0 5px 0 rgba(68, 51, 84, 0.2);
 }
-
 .profile-picture {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-
 .profile-panel h2 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 18px 0;
+  font-size: clamp(11px, 1.14vw, 14px);
+  margin-bottom: 6px;
 }
-
-.character-class,
+.character-class {
+  background: var(--ink);
+  color: var(--cream);
+  display: inline-block;
+  padding: 1px 10px;
+  margin: 2px auto 6px;
+}
+.character-subclass,
 .guild-name {
-  font-size: 20px;
-  margin: 8px 0;
+  font-size: 19px;
+  color: #3e5439;
 }
-
 .profile-panel hr {
   border: 0;
-  border-top: 3px dashed var(--pink);
-  margin: 22px 0;
+  border-top: 2px dashed #8da086;
+  margin: 14px 0;
 }
-
-.profile-panel h3 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 10px;
-  margin-bottom: 15px;
-}
-
 .passive-skills {
   padding: 0;
-  list-style: none;
-  text-align: left;
-  line-height: 1.7;
-}
-
-/* -------------------------
-   STATUS PANEL
--------------------------- */
-
-.stats-panel {
-  background: var(--white);
-  border: 3px solid var(--dark-purple);
-  padding: 24px;
-}
-
-.stats-panel h2 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 0 0 28px;
-}
-
-.stat {
-  margin-bottom: 23px;
-}
-
-.stat-label {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  list-style: none;
+}
+.passive-skills li {
+  background: #eff4e5;
+  padding: 2px 7px;
+  border: 1px solid #819775;
+  font-size: 19px;
+}
+.stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.1vh, 22px);
+}
+.stats-panel h2 {
+  border-left: 6px solid var(--gold);
+  padding-left: 10px;
+}
+.stat-label,
+.skill-info,
+.project-heading,
+.project-footer,
+.quest-actions {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stat-label,
+.skill-info {
   margin-bottom: 7px;
 }
-
-/* -------------------------
-   CHARACTER STATUS - NES.CSS
--------------------------- */
-
-.stat-track {
-  width: 100%;
-  height: 20px;
-  background: transparent;
-  border: none;
-  overflow: visible;
-}
-
-.stat-track .nes-progress {
+progress.nes-progress {
   display: block;
-  width: 100%;
-  height: 20px;
-  margin: 0;
-  border-radius: 0;
+  width: calc(100% - 8px);
+  height: 23px;
+  margin: 0 4px;
+  padding: 3px;
+  background: white;
 }
-
-.stat-track .nes-progress.is-success {
-  color: var(--moss);
-}
-
-.stat-track .nes-progress.is-primary {
-  color: #668c91;
-}
-
-.stat-track .nes-progress.is-warning {
-  color: var(--gold);
-}
-
-.exp-fill {
-  width: 35%;
-  background: var(--gold);
-}
-
-/* -------------------------
-   QUEST CARD
--------------------------- */
-
 .quest-card {
-  background: #e5ecd9;
-  border: 3px dashed var(--moss);
-  padding: 18px;
-  margin-top: 30px;
+  background: #e6eed8;
+  border: 2px dashed var(--moss);
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
 }
-
-.quest-card h3 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 11px;
-  line-height: 1.8;
+.quest-card {
+  margin-top: auto;
 }
-
-.quest-card p {
-  line-height: 1.5;
+.quest-actions {
+  margin-top: 4px;
 }
-
+.quest-actions button,
+.project-links a {
+  border: 0;
+  background: transparent;
+  font: 10px/1.6 var(--pixel);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+}
+.quest-actions button:hover,
+.project-links a:hover {
+  color: var(--bronze);
+}
 .quest-status {
-  display: inline-block;
   background: var(--moss);
   color: white;
-  padding: 7px 12px;
-  font-size: 16px;
+  font-size: 18px;
+  padding: 3px 9px;
+  width: fit-content;
 }
-
-/* -------------------------
-   GAME MENU - NES.CSS
--------------------------- */
-
 .game-menu {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin-top: 24px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
 }
-
 .menu-button.nes-btn {
-  min-width: 0;
-  min-height: 75px;
-  padding: 10px 6px;
-  background-color: var(--sage);
-  color: var(--dark-purple);
-  padding: 15px 8px;
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-  line-height: 1.8;
+  padding: 9px 3px 12px;
+  color: var(--forest);
+  background: #b5cba4;
+  font: clamp(9px, 0.9vw, 11px)/1.6 var(--pixel);
+  margin: 3px;
+  white-space: normal;
 }
-
-.menu-button.nes-btn:hover {
-  background-color: var(--moss);
-  color: var(--white);
+.menu-button.nes-btn::after {
+  box-shadow: inset -4px -4px #819e73;
 }
-
-.menu-button.nes-btn span {
+.menu-icon {
   display: block;
-  font-size: 21px;
   margin-bottom: 5px;
 }
-
-.menu-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
 .menu-icon img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
+  width: 38px;
+  height: 38px;
   image-rendering: pixelated;
+  object-fit: contain;
 }
-
-/* -------------------------
-   MINI WINDOWS
--------------------------- */
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: rgba(35, 25, 45, 0.65);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.game-modal {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  background: var(--cream);
-  border: 5px solid var(--dark-purple);
-  padding: 35px;
-  box-shadow: 8px 8px 0 var(--pink);
-}
-
-.game-modal h2 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 15px;
-  line-height: 1.8;
-  margin: 20px 0;
-}
-
-.game-modal p {
-  line-height: 1.6;
-}
-
-.close-button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: var(--pink);
-  border: 2px solid var(--dark-purple);
-  color: var(--dark-purple);
-  padding: 7px 12px;
-  cursor: pointer;
-  font-family: "Press Start 2P", monospace;
-}
-
-/* -------------------------
-   RESPONSIVE DESIGN
--------------------------- */
-
-@media (max-width: 750px) {
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
-
-  .game-menu {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .game-header {
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 420px) {
-  .game-container {
-    padding: 12px;
-  }
-
-  .game-header {
-    flex-direction: column;
-  }
-
-  .game-modal {
-    padding: 25px 18px;
-  }
-}
-
-/* QUEST LOG WINDOW */
-
-.quest-modal {
-  max-width: 750px;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-
-.quest-intro {
-  margin-bottom: 24px;
-}
-
-.project-list {
-  display: grid;
-  gap: 18px;
-}
-
-.project-card {
-  background: #f5f7ef;
-  border: 3px solid var(--dark-purple);
-  padding: 18px;
-  box-shadow: 4px 4px 0 #91a982;
-}
-
-.project-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.project-heading h3 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.project-heading span {
-  background: #dce7d2;
-  color: var(--dark-purple);
-  border: 1px solid var(--moss);
-  padding: 6px 9px;
-  font-size: 15px;
-}
-
-.project-card p {
-  line-height: 1.5;
-  margin: 16px 0;
-}
-
-.technology-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.technology-list span {
-  background: #dce7d2;
-  border: 2px solid var(--moss);
-  color: var(--dark-purple);
-  padding: 5px 9px;
-  font-size: 16px;
-}
-
-
-.project-links a {
-  color: #365c3c;
-  font-family: "Press Start 2P", monospace;
-  font-size: 9px;
-  line-height: 2;
-  text-decoration: none;
-}
-
-.project-links a:hover {
-  color: #9b762e;
-  text-decoration: underline;
-}
-
-/* QUEST CARD FOOTER */
-
-.project-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.quest-reward {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-  white-space: nowrap;
-}
-
-.exp-reward {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #76591e;
-  background: #f5e8bd;
-  border: 2px solid #c9a64e;
-  padding: 5px 8px;
-  font-size: 16px;
-  white-space: nowrap;
-}
-
-.quest-check {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--dark-purple);
-  background: #e8eddf;
-  color: var(--dark-purple);
-  font-family: "Press Start 2P", monospace;
-  font-size: 15px;
-  line-height: 1;
-}
-
-.quest-check.is-completed {
-  background: var(--sage);
-  color: var(--dark-purple);
-  border-color: var(--moss);
-}
-
-.quest-check.is-pending {
-  background: #e8eddf;
-  color: var(--wood);
-}
-
-.completed-quest {
-  border-color: #64865b;
-}
-
-@media (max-width: 480px) {
-  .project-footer {
-    flex-wrap: wrap;
-  }
-
-  .quest-reward {
-    margin-left: auto;
-  }
-}
-
-/* -------------------------
-   SKILL TREE - RPG NODE SYSTEM
--------------------------- */
-
-.skill-tree {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 20px 5px;
-}
-
-.skill-root {
-  display: flex;
-  justify-content: center;
-}
-
-.skill-node {
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-  line-height: 1.8;
-  padding: 12px 10px;
-  color: var(--white);
-  background: var(--deep-green);
-  border: 3px solid var(--gold);
-  box-shadow: 3px 3px 0 var(--forest);
-  cursor: pointer;
-  transition: background 0.15s, transform 0.15s;
-}
-
-.skill-node:hover {
-  background: var(--moss);
-  transform: translateY(-2px);
-}
-
-.skill-node.selected {
+.menu-button.nes-btn:hover,
+.close-button:hover,
+.guild-contact:hover,
+.back-skill-button.nes-btn:hover {
   background: var(--gold);
   color: var(--forest);
-  border-color: var(--white);
 }
-
-.skill-node small {
-  display: block;
-  margin-top: 8px;
-  font-size: 7px;
+.menu-button:hover .menu-icon {
+  transform: translateY(-3px);
 }
-
-.main-node {
-  min-width: 190px;
-  padding: 15px;
-  font-size: 10px;
+.menu-button:active {
+  transform: translateY(2px);
 }
-
-.branch-node {
-  min-width: 150px;
+/* Native windows keep the header reachable while their content scrolls. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
-
-.leaf-node {
-  border-color: var(--sage);
-  font-size: 7px;
-}
-
-.bridge-node {
-  border-color: var(--gold);
-  background: var(--wood);
-}
-
-/* Parent-to-child connection lines */
-/* -------------------------
-   SKILL TREE CONNECTORS
--------------------------- */
-
-/* Main PROGRAMMING node connector */
-.tree-connector {
-  width: 2px;
-  height: 22px;
-  background: var(--gold);
-  margin: 0 auto;
-}
-
-/* Main three branches */
-.skill-branches {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  width: 100%;
-  padding-top: 22px;
-  align-items: start;
-}
-
-/* Horizontal line connecting the three main branches */
-.skill-branches::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16.666%;
-  right: 16.666%;
-  border-top: 2px solid var(--gold);
-}
-
-/* Individual vertical lines to the main branches */
-.skill-branch {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  text-align: center;
-}
-
-.skill-branch::before {
-  content: "";
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  height: 22px;
-  border-left: 2px solid var(--gold);
-}
-
-/* Recursive parent-child connections */
-.skill-node-wrapper {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Children container */
-.skill-node-children {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 20px;
-  width: max-content;
-  max-width: 100%;
-  padding-top: 30px;
-}
-
-/* Vertical line from parent to horizontal branch */
-.skill-node-children::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 15px;
-  border-left: 2px solid var(--gold);
-}
-
-/* Horizontal line connecting child nodes */
-.skill-node-children:has(> .skill-node-wrapper:nth-child(2))::after {
-  content: "";
-  position: absolute;
-  top: 15px;
-  left: 0;
-  right: 0;
-  border-top: 2px solid var(--gold);
-}
-
-/* Single-child parents get a direct vertical connection */
-.skill-node-children:not(:has(> .skill-node-wrapper:nth-child(2)))::before {
-  height: 30px;
-}
-
-/* Vertical line down to each child */
-.skill-node-children > .skill-node-wrapper::before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 50%;
-  height: 15px;
-  border-left: 2px solid var(--gold);
-}
-
-.nested-skill {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.web-branches {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-}
-
-.skill-subbranch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  gap: 8px;
-}
-
-.skill-subbranch .skill-node {
-  max-width: 100%;
+.game-modal {
+  --pad: clamp(13px, 3vw, 28px);
+  margin: auto;
+  max-width: none;
+  width: min(820px, 94vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 0 var(--pad) var(--pad);
+  color: var(--ink);
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px var(--pink);
+  overscroll-behavior: contain;
+  scroll-padding-top: 76px;
+  scrollbar-color: var(--moss) var(--cream);
+  overflow: auto;
   overflow-wrap: anywhere;
 }
-
-.web-connection {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 18px;
+.game-modal::backdrop {
+  background: rgba(9, 23, 18, 0.74);
 }
-
-.connection-line {
-  height: 2px;
-  flex: 1;
-  background: var(--gold);
+.window-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 calc(-1 * var(--pad)) 20px;
+  padding: 6px 10px 6px var(--pad);
+  border-bottom: 3px solid var(--gold);
 }
-
-.bridge-node {
-  max-width: 100%;
-  font-size: 7px;
-  padding: 9px 6px;
+.close-button {
+  width: 40px;
+  height: 40px;
+  background: var(--sage);
+  border: 2px solid var(--forest);
+  color: var(--forest);
+  font: 14px var(--pixel);
 }
-
+.quest-intro {
+  margin: 6px 0 18px;
+  color: #405637;
+}
+.project-list,
+.achievement-list,
+.skill-tree {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.project-card,
 .skill-details {
-  width: 100%;
-  margin-top: 28px;
-  padding: 20px;
-  text-align: left;
-  background: var(--cream);
-  color: var(--text);
-  border-color: var(--wood);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(12px, 2vw, 20px);
 }
-
-.skill-details h3 {
-  font-size: 12px;
-  margin: 12px 0;
+.project-card[data-featured] {
+  background: #fff7da;
+  border-color: var(--bronze);
+  box-shadow: 4px 4px var(--gold);
 }
-
-.skill-level {
-  font-size: 9px;
-  color: var(--moss);
+.project-heading h3 {
+  flex: 1 1 230px;
 }
-
-.skill-stat {
-  margin: 18px 0;
-}
-
-.skill-stat .nes-progress {
-  display: block;
-  width: 100%;
-  height: 16px;
-  margin: 8px 0;
-}
-
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-}
-
-.skill-description {
-  margin-top: 24px;
-  border-top: 2px dashed var(--sage);
-  padding-top: 15px;
-}
-
-.skill-description h4 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-  margin: 18px 0 8px;
-}
-
-.skill-description p {
-  min-height: 20px;
-  font-family: "VT323", monospace;
+.project-heading > span,
+.technology-list span,
+.exp-reward,
+.quest-check {
+  background: #e3ecd8;
+  border: 1px solid var(--moss);
+  padding: 3px 8px;
   font-size: 18px;
 }
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-  .skill-branches {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .skill-node-children {
-    flex-wrap: nowrap;
-    min-width: 100%;
-    width: max-content;
-  }
-
-  .skill-node-wrapper {
-  flex-shrink: 0;
-  }
-
-  .focused-skill-root {
-    justify-content: flex-start;
-    overflow-x: auto;
+.project-card[data-featured] .project-heading span,
+.exp-reward {
+  background: var(--gold);
+  border-color: var(--bronze);
 }
-
-  .skill-branch {
-    width: 100%;
-  }
-
-  .skill-node {
-    font-size: 7px;
-  }
-
-  .web-branches {
-    max-width: 400px;
-  }
-
-  .skill-details {
-    padding: 14px;
-  }
+.completed-quest .project-heading span,
+.is-completed {
+  color: white;
+  background: var(--moss);
 }
-
-/* -------------------------
-   SKILL TREE ZOOM SYSTEM
--------------------------- */
-
-.skill-overview {
-  width: 100%;
-  animation: zoomOutView 0.3s ease;
-}
-
-.skill-focus-view {
-  width: 100%;
-  transform-origin: top center;
-  animation: zoomInView 0.35s ease;
-}
-
-@keyframes zoomInView {
-  from {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes zoomOutView {
-  from {
-    opacity: 0;
-    transform: scale(1.15);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.skill-branches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  width: 100%;
-}
-
-.skill-branch {
+.technology-list,
+.project-links,
+.quest-reward,
+.guild-tags {
   display: flex;
-  justify-content: center;
-  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
 }
-
-.branch-node {
-  width: 100%;
-  min-height: 90px;
+.project-footer {
+  border-top: 2px dashed var(--sage);
+  padding-top: 8px;
 }
-
+.exp-reward {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Classic parchment windows */
+:is(.window-inventory, .window-achievements, .window-guild) {
+  width: min(770px, 94vw);
+  --wood: #725b3e;
+  --pine: #1e3a2a;
+}
+:is(.window-inventory, .window-achievements, .window-guild) .window-bar {
+  background: var(--cream);
+  padding-block: 10px 6px;
+  border: 0;
+  margin-bottom: 4px;
+}
+:is(.window-inventory, .window-achievements, .window-guild)
+  .window-bar
+  .eyebrow {
+  color: var(--bronze);
+}
+:is(.window-inventory, .window-achievements, .window-guild) .quest-intro {
+  margin: 14px 0 24px;
+}
+/* Trophy entries share one page instead of separate framed panels. */
+.achievement-list {
+  gap: 0;
+}
+.achievement-card {
+  padding: 6px 0 22px;
+  line-height: 1.35;
+}
+.achievement-card + .achievement-card {
+  border-top: 2px dashed #9aaa8c;
+  padding-top: 22px;
+}
+.achievement-card:last-child {
+  padding-bottom: 0;
+}
+.achievement-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.achievement-heading h3 {
+  font:
+    bold 25px/1.15 VT323,
+    monospace;
+}
+.achievement-card h4 {
+  font:
+    bold 22px/1.2 VT323,
+    monospace;
+  margin: 12px 0 4px;
+}
+.achievement-organization {
+  color: #405637;
+  margin-bottom: 12px;
+}
+.achievement-card ul {
+  padding-left: 21px;
+  list-style: square;
+}
+.achievement-card li + li {
+  margin-top: 7px;
+}
+.skill-details h3 {
+  font-size: 13px;
+}
+/* Branches and recursive tree */
+.skill-node {
+  background: var(--ink);
+  color: white;
+  border: 3px solid var(--gold);
+  padding: 13px 8px;
+  box-shadow: 3px 3px var(--forest);
+  font: 10px/1.65 var(--pixel);
+}
+.skill-node:hover {
+  background: var(--moss);
+}
+.skill-node[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--forest);
+  border-color: var(--ink);
+}
+.skill-node small,
 .zoom-hint {
   display: block;
-  margin-top: 10px;
-  font-size: 6px;
-  opacity: 0.75;
+  font:
+    19px/1.1 VT323,
+    monospace;
+  margin-top: 4px;
 }
-
-.back-skill-button {
-  display: block;
-  margin: 0 auto 28px;
-  font-size: 8px;
+.zoom-hint {
+  color: #ffe298;
 }
-
-.focused-skill-root {
-  display: block;
+.branch-node {
   width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 20px 15px 30px;
-  box-sizing: border-box;
-  -webkit-overflow-scrolling: touch;
+}
+.skill-tree {
+  container-type: inline-size;
+}
+.skill-overview {
+  --stacked: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  padding: 22px 10px;
+  background-color: #132c2a;
+  background-image: radial-gradient(#365347 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 3px solid #10231e;
+  box-shadow: inset 0 0 0 2px #57725a;
+}
+.skill-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #f6cd70;
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  shape-rendering: crispEdges;
+}
+.skill-node {
+  position: relative;
+  background: #264a3d;
+  border-color: #97b78b;
+  box-shadow:
+    inset 0 -4px #19352e,
+    3px 3px #0b201c;
+}
+.skill-node:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.skill-node[aria-pressed="true"] {
+  background: #f5d783;
+  border-color: #ffedb7;
+  box-shadow:
+    inset 0 -4px #c39248,
+    3px 3px #0b201c;
+}
+.main-node {
+  justify-self: center;
+  padding-inline: 18px;
+}
+.rank-gem {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #4dd5b2;
+  border: 2px solid #143c36;
+  transform: rotate(45deg);
+  box-shadow: inset 2px 2px #c5f7cc;
+}
+.skill-node[aria-pressed="true"] .zoom-hint {
+  color: inherit;
+}
+.skill-branches {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.skill-branch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.skill-branch:only-child {
+  width: min(100%, 260px);
+  justify-self: center;
+}
+.branch-node {
+  font-size: clamp(9px, 1.35cqw, 10px);
+  padding-inline: 4px;
+  text-wrap: balance;
+}
+.back-skill-button {
+  justify-self: start;
 }
 
-.focused-skill-root > .skill-node-wrapper {
-  width: max-content;
-  min-width: max-content;
-  margin: 0 auto;
-}
-
-.focus-hint {
-  margin-top: 20px;
-  text-align: center;
-  font-size: 8px;
-  opacity: 0.7;
-}
-
-.skill-tree.zoomed-in {
-  animation: zoomInView 0.3s ease;
-}
-
-@media (max-width: 650px) {
+/* A side trunk keeps the labels readable on narrow screens. */
+@container (max-width: 675px) {
+  .skill-overview {
+    --stacked: 1;
+    gap: 16px;
+    padding: 16px 10px;
+  }
+  .main-node {
+    justify-self: stretch;
+    padding-inline: 4px;
+  }
   .skill-branches {
-    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    padding-left: 28px;
+    gap: 14px;
   }
-
+  .skill-branch:only-child {
+    width: 100%;
+  }
   .branch-node {
-    min-height: 65px;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: left;
+    padding: 9px;
+    column-gap: 6px;
   }
-
-  .focused-skill-root {
-    justify-content: flex-start;
+  .branch-node small {
+    grid-column: 1;
+  }
+  .zoom-hint {
+    grid-area: 1/2/3/3;
+    margin: 0;
   }
 }
-
-/* -------------------------
-   RPG INVENTORY SYSTEM
--------------------------- */
-
+@container (max-width: 345px) {
+  .branch-node {
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+  .branch-node .node-name {
+    grid-column: 1 / -1;
+  }
+  .zoom-hint {
+    grid-area: 2 / 2;
+    margin-top: 4px;
+  }
+}
+@container (min-width: 676px) {
+  .branch-node {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    align-items: center;
+  }
+}
+.skill-description {
+  border-top: 2px dashed var(--sage);
+  padding-top: 10px;
+}
+.skill-description p {
+  margin: 3px 0 10px;
+}
+.skill-level {
+  font-size: 19px;
+  color: var(--moss);
+}
+.back-skill-button.nes-btn {
+  background: var(--sage);
+  font-size: 19px;
+  margin: 5px;
+}
 .inventory-layout {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  gap: 26px;
   align-items: start;
-  margin-top: 25px;
 }
-
-/* Inventory slot grid */
 .inventory-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
+  background: var(--pine);
   padding: 12px;
-  background: var(--deep-green);
   border: 4px solid var(--wood);
 }
-
-/* Individual slots */
 .inventory-slot {
-  position: relative;
+  min-width: 0;
+  box-shadow: 3px 3px var(--forest);
+  background: var(--cream);
+  border: 3px solid var(--pink);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-width: 0;
-  min-height: 100px;
-  padding: 8px 4px;
-  background: var(--cream);
-  border: 3px solid var(--sage);
-  box-shadow: 3px 3px 0 var(--forest);
-  cursor: pointer;
-  transition: 0.15s;
+  min-height: 102px;
+  position: relative;
+  gap: 5px;
+  padding: 6px 3px 18px;
 }
-
 .inventory-slot:hover:not(:disabled) {
-  background: var(--light-pink);
-  transform: translateY(-3px);
+  border-color: var(--gold);
+  transform: translateY(-2px);
 }
-
 .inventory-slot.selected {
-  background: var(--gold);
-  border-color: var(--white);
+  background: #d5b66b;
+  border-color: var(--paper);
 }
-
 .inventory-slot:disabled {
+  box-shadow: none;
   cursor: default;
-  opacity: 0.45;
+  background: #193126;
+  border: 2px dashed #739170;
+  color: #aec4ab;
 }
-
-/* Icon area */
-.inventory-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 28px;
-  margin-bottom: 8px;
+.inventory-icon img {
+  width: 38px;
+  height: 38px;
+  image-rendering: pixelated;
+  object-fit: contain;
 }
-
-/* Item names */
 .inventory-item-name {
-  font-family: "Press Start 2P", monospace;
-  font-size: 6px;
-  line-height: 1.8;
-  color: var(--forest);
-  overflow-wrap: anywhere;
-  text-align: center;
+  font-size: 8px;
+  line-height: 1.5;
 }
-
-/* Slot numbering */
 .slot-number {
   position: absolute;
-  bottom: 3px;
   right: 4px;
-  font-family: "Press Start 2P", monospace;
-  font-size: 6px;
-  color: var(--wood);
+  bottom: 0;
+  font: 7px/1.6 var(--pixel);
 }
-
-/* Empty slots */
-.inventory-slot.empty-slot {
-  background: rgba(0, 0, 0, 0.12);
-  border-style: dashed;
-  box-shadow: none;
-}
-
-/* Selected item information */
-.inventory-details {
+.inventory-details.nes-container.is-rounded {
   min-width: 0;
-  padding: 16px;
+  margin: 8px;
+  padding: 18px;
+  color: var(--ink);
   background: var(--cream);
-  color: var(--text);
-  border-color: var(--wood);
-  text-align: left;
 }
-
 .inventory-details h3 {
-  font-size: 11px;
-  margin: 18px 0;
-  overflow-wrap: anywhere;
+  font:
+    bold 22px/1.2 VT323,
+    monospace;
+  margin: 14px 0;
 }
-
 .inventory-type {
   display: inline-block;
-  padding: 7px;
-  background: var(--sage);
-  color: var(--forest);
-  font-family: "Press Start 2P", monospace;
-  font-size: 7px;
-  line-height: 1.8;
-}
-
-.inventory-description {
-  margin-top: 25px;
-  border-top: 2px dashed var(--sage);
-  padding-top: 15px;
-}
-
-.inventory-description h4 {
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-}
-
-.inventory-description p {
-  font-family: "VT323", monospace;
+  background: #afc39f;
+  padding: 5px 9px;
   font-size: 18px;
-  line-height: 1.3;
 }
-
-/* Mobile inventory */
-@media (max-width: 650px) {
-  .inventory-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .inventory-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .inventory-slot {
-    min-height: 85px;
-  }
+.inventory-description {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px dashed #94aa85;
 }
-
-.inventory-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: 40px;
-  margin-bottom: 8px;
+.inventory-description p {
+  margin-top: 8px;
+  line-height: 1.25;
+  font-size: 20px;
 }
-
-.inventory-icon img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  image-rendering: pixelated;
+/* Guild noticeboard */
+.guild-status.nes-container.is-rounded {
+  margin: 30px 8px;
+  padding: 18px;
+  background: var(--pine);
 }
-
-/* ==========================
-   GUILD HALL
-========================== */
-
-.guild-status {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin: 25px 0;
-  padding: 20px;
-  background: var(--deep-green);
-  color: var(--white);
-  border-color: var(--gold);
-  box-shadow: 4px 4px 0 var(--forest);
-}
-
 .guild-status .eyebrow {
   color: var(--sage);
 }
-
 .guild-status h3 {
+  margin-top: 10px;
   color: #b5e48c;
-  font-family: "Press Start 2P", monospace;
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 10px 0 0;
 }
-
 .status-indicator {
   display: inline-block;
   width: 10px;
   height: 10px;
-  margin-right: 10px;
-  background: #8fdb75;
   border-radius: 50%;
+  background: #8fdb75;
+  margin-right: 10px;
   box-shadow: 0 0 8px #8fdb75;
 }
-
 .guild-section {
-  margin-top: 28px;
-  text-align: left;
+  margin-top: 26px;
 }
-
-.guild-section-title {
-  font-family: "Press Start 2P", monospace;
-  font-size: 10px;
-  line-height: 1.8;
-  margin-bottom: 15px;
-  color: var(--dark-purple);
+.guild-section-title,
+.contact-intro {
+  margin-bottom: 14px;
 }
-
 .guild-quest-content {
-  padding: 20px;
-  background: var(--cream);
   border: 3px dashed var(--wood);
-  box-shadow: 4px 4px 0 var(--sage);
+  padding: clamp(12px, 2vw, 20px);
+  box-shadow: 4px 4px #a8b99a;
 }
-
 .guild-quest-content p {
-  font-family: "VT323", monospace;
   font-size: 21px;
   line-height: 1.4;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
-
 .quest-rank {
   display: inline-block;
-  padding: 7px 10px;
-  background: var(--dark-purple);
-  color: var(--white);
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 9px/1.6 var(--pixel);
+  padding: 6px 10px;
 }
-
 .guild-tags {
-  display: flex;
-  flex-wrap: wrap;
   gap: 12px;
 }
-
-.guild-tags .nes-badge {
-  position: relative;
-  margin: 0 5px 8px 0;
-}
-
 .work-tag {
-  padding: 10px 14px;
-  background: var(--sage);
+  background: #a8b99a;
   border: 2px solid var(--forest);
-  box-shadow: 3px 3px 0 var(--forest);
-  font-family: "VT323", monospace;
+  box-shadow: 3px 3px var(--forest);
   font-size: 20px;
+  padding: 8px 12px;
 }
-
-.guild-services {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.guild-service {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
-  background: var(--cream);
-  border: 2px solid var(--sage);
-  font-family: "VT323", monospace;
-  font-size: 21px;
-}
-
-.service-number {
-  color: var(--moss);
-  font-family: "Press Start 2P", monospace;
-  font-size: 9px;
-}
-
-.contact-board {
-  padding: 20px;
-  background: var(--sage);
-  border: 3px solid var(--wood);
-  box-shadow: 4px 4px 0 var(--forest);
-}
-
-.contact-intro {
-  font-family: "VT323", monospace;
-  font-size: 21px;
-}
-
+.guild-services,
 .guild-contacts {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
-  margin-top: 15px;
 }
-
+.guild-service,
 .guild-contact {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   padding: 12px;
   background: var(--cream);
-  border: 2px solid var(--forest);
-  color: var(--text);
+  border: 2px solid #a8b99a;
+  font-size: 21px;
+}
+.service-number {
+  color: var(--moss);
+  font: 9px var(--pixel);
+}
+.contact-board {
+  padding: clamp(10px, 2vw, 20px);
+  background: #a8b99a;
+  border: 3px solid var(--wood);
+  box-shadow: 4px 4px var(--forest);
+}
+.guild-contact {
+  border-color: var(--forest);
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-
 .guild-contact:hover {
-  color: var(--dark-purple);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--forest);
+  color: var(--ink);
+  box-shadow: 3px 3px var(--forest);
 }
-
 .contact-name {
-  font-family: "Press Start 2P", monospace;
-  font-size: 8px;
-  min-width: 75px;
+  min-width: 80px;
+  font-size: 9px;
 }
-
 .contact-value {
-  font-family: "VT323", monospace;
+  margin-left: auto;
   font-size: 19px;
-  overflow-wrap: anywhere;
-  text-align: right;
+  min-width: 0;
 }
-
-.contact-arrow {
-  font-size: 18px;
-}
-
 .guild-footer {
-  margin-top: 30px;
-  padding: 20px 10px;
   text-align: center;
-  background: var(--deep-green);
-  color: var(--white);
+  margin-top: 28px;
+  padding: 20px 10px;
+  background: var(--pine);
+  color: var(--paper);
 }
-
 .guild-footer p {
-  font-family: "Press Start 2P", monospace;
-  font-size: 9px;
-  line-height: 1.8;
-  margin-bottom: 20px;
+  font: 10px/1.8 var(--pixel);
 }
-
-.guild-footer .nes-btn {
-  font-size: 9px;
+.guild-footer .nes-btn.is-success {
+  background: var(--moss);
+  margin: 16px auto 6px;
+  font: 10px/1.6 var(--pixel);
 }
-
-@media (max-width: 600px) {
+.guild-footer .nes-btn.is-success:hover {
+  background: var(--forest);
+}
+@media (max-width: 720px) {
+  .inventory-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  :root {
+    --gap: 14px;
+  }
+  .game-header {
+    padding: 10px 16px;
+  }
+  .profile-panel,
+  .stats-panel {
+    padding: 16px;
+  }
+  .profile-panel hr {
+    margin: 10px 0;
+  }
+  .menu-icon img {
+    width: 32px;
+    height: 32px;
+  }
+  .menu-button.nes-btn {
+    padding: 5px 2px 8px;
+  }
+  .avatar-frame {
+    width: 105px;
+  }
+  .stats-panel {
+    gap: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .menu-button.nes-btn {
+    font-size: 8px;
+  }
+  .game-header {
+    background-size: 285px auto;
+  }
+}
+@media (max-width: 760px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .game-container {
+    max-width: 600px;
+  }
+  .game-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .menu-button.nes-btn {
+    font-size: 9px;
+  }
+  .menu-button:last-child {
+    grid-column: 1/-1;
+  }
+  .game-header {
+    padding: 14px;
+    background-size: 200px auto;
+  }
+  .game-header h1 {
+    max-width: 16ch;
+  }
+  .game-modal {
+    width: 94vw;
+    max-height: 94dvh;
+  }
+  .skill-node {
+    font-size: 9px;
+  }
+  .inventory-grid {
+    gap: 5px;
+    padding: 6px;
+  }
+  .guild-contact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+  }
+  .contact-value {
+    margin-left: 0;
+    grid-column: 1;
+    min-width: 0;
+  }
+  .contact-arrow {
+    grid-area: 1/2/3/3;
+  }
+}
+@media (max-width: 540px) {
+  .game-header {
+    flex-direction: column;
+    align-items: start;
+    gap: 9px;
+    background-size: 180px auto;
+  }
+  .game-header h1 {
+    max-width: none;
+    font-size: 12px;
+  }
+  .inventory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .inventory-slot {
+    min-height: 96px;
+  }
+  .inventory-item-name {
+    font:
+      16px/1 VT323,
+      monospace;
+  }
+  .inventory-slot:disabled {
+    min-height: 48px;
+  }
+  .guild-status.nes-container.is-rounded {
+    padding: 12px;
+  }
   .guild-status h3 {
     font-size: 9px;
   }
-
-  .guild-section-title {
-    font-size: 8px;
+  .guild-status .nes-icon {
+    transform: scale(1.5);
   }
+  .skill-info,
+  .stat-label {
+    font-size: 9px;
+  }
+  .skill-details,
+  .inventory-details,
+  .achievement-card,
+  .project-card {
+    font-size: 20px;
+  }
+  .project-heading h3 {
+    font-size: 11px;
+  }
+  .guild-section-title {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-modal[open],
+  .skill-overview {
+    animation: enter 0.16s steps(4, end);
+  }
+  .menu-icon,
+  .inventory-slot,
+  .skill-node {
+    transition:
+      transform 0.12s,
+      background-color 0.12s;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.guild-section-title .nes-icon {
+  margin-right: 10px;
+}
+.nes-btn.menu-button:focus-visible,
+.nes-btn.back-skill-button:focus-visible,
+.guild-footer .nes-btn:focus-visible {
+  outline: 3px solid #0850af;
+  outline-offset: 6px;
+}
+.game-modal button,
+.game-modal a {
+  scroll-margin-block: 8px;
+}
+@media (min-width: 761px) {
+  .profile-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .profile-panel hr {
+    width: 100%;
+  }
+}
 
-  .contact-board {
+@media (max-width: 760px) {
+  .game-page {
     padding: 12px;
   }
-
-  .guild-contact {
-    flex-wrap: wrap;
+  .game-container {
+    max-width: 680px;
   }
-
-  .contact-name {
-    min-width: 65px;
+  .profile-panel,
+  .stats-panel {
+    padding: clamp(10px, 3vw, 16px);
   }
-
-  .contact-value {
-    font-size: 17px;
+  .avatar-frame {
+    width: 90px;
+    margin-bottom: 12px;
   }
+  .profile-panel hr {
+    margin: 10px 0;
+  }
+  .quest-actions button {
+    min-height: 44px;
+  }
+  .menu-button.nes-btn {
+    padding: 6px 0 9px;
+    font-size: clamp(8px, 2.35vw, 10px);
+  }
+  .menu-icon img {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-height: 540px) {
+  .game-modal {
+    max-height: 96dvh;
+  }
+  .window-bar {
+    margin-bottom: 10px;
+    padding-block: 2px;
+  }
+}
+
+/* Moonlit character sheet */
+.game-container {
+  background: #e3ddbc;
+  border-color: #10271f;
+  outline: 3px solid #c8a461;
+  box-shadow:
+    inset 0 0 0 4px #b4aa80,
+    0 0 0 6px #10271f,
+    8px 10px #0c201c;
+}
+.game-header {
+  background-color: #142d2c;
+  background-position: 83% bottom;
+  border: 3px solid #10271f;
+  box-shadow: inset 0 -3px #47604b;
+  color: #fff2c2;
+}
+.game-header h1 {
+  text-shadow: 3px 3px #071c18;
+}
+.profile-panel {
+  background: #1c3932;
+  color: #fff2c2;
+  box-shadow:
+    inset 0 0 0 2px #b5a065,
+    3px 3px #a19a70;
+  border-color: #10271f;
+}
+.portrait-scene {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  padding: 5px 0 1px;
+  background:
+    url("../images/forest.svg") center bottom / auto 86% repeat-x,
+    linear-gradient(#152d30, #355a50);
+  border-bottom: 3px solid #ad9557;
+  margin-bottom: 14px;
+}
+.portrait-scene::before,
+.portrait-scene::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  top: 23%;
+  left: 12%;
+  background: #ffdd84;
+  box-shadow:
+    0 -4px #ffeab3,
+    0 4px #ffeab3,
+    4px 0 #ffeab3,
+    -4px 0 #ffeab3;
+  z-index: -1;
+}
+.portrait-scene::after {
+  left: 84%;
+  top: 42%;
+}
+.avatar-frame {
+  border-radius: 0;
+  border: 4px solid #142b26;
+  outline: 3px solid #f7d481;
+  box-shadow:
+    0 0 0 6px #584626,
+    5px 7px 0 4px #122c26;
+  margin: 8px auto 14px;
+}
+.profile-panel h2 {
+  color: #fff6d9;
+}
+.character-class {
+  background: #efd084;
+  color: #21372d;
+  padding: 2px 17px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 7px) 50%,
+    100% 100%,
+    0 100%,
+    7px 50%
+  );
+}
+.character-subclass {
+  color: #b6c8b0;
+}
+.guild-name {
+  color: #b1f0ad;
+}
+.guild-name::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #9de493;
+  margin-right: 9px;
+}
+.profile-panel hr {
+  border-color: #59785c;
+}
+.passive-skills li {
+  background: #2b5143;
+  border-color: #608369;
+  color: #ecf5d2;
+}
+.passive-skills li::first-letter {
+  color: #efd084;
+}
+.stats-panel {
+  background: #fffae7;
+  box-shadow: 3px 3px #a19a70;
+}
+.stats-panel h2 {
+  border-color: #b68736;
+}
+.stat-track {
+  position: relative;
+}
+.stat-track::after {
+  content: "";
+  position: absolute;
+  inset: 3px 7px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(10% - 2px),
+    #243b2a77 calc(10% - 2px) 10%
+  );
+}
+.quest-card {
+  background: #f5e4b7;
+  border: 2px solid #aa8140;
+  box-shadow:
+    inset 0 0 0 3px #fff3ce,
+    3px 3px #d7c18c;
+  padding: 12px 16px;
+  gap: 6px;
+}
+.quest-card .eyebrow::before {
+  content: "!";
+  background: #845224;
+  color: #fff3ce;
+  display: inline-block;
+  padding: 4px;
+  margin-right: 9px;
+}
+.quest-actions button {
+  text-decoration: none;
+  background: #244638;
+  color: #fff1bc;
+  padding: 9px 12px;
+  box-shadow: 3px 3px #9f7a3b;
+}
+.quest-actions button:hover {
+  background: #386248;
+  color: white;
+}
+.quest-status {
+  color: #385334;
+  background: transparent;
+  padding-inline: 0;
+}
+.game-menu {
+  gap: 14px;
+}
+.menu-button.nes-btn {
+  position: relative;
+  background: #244638;
+  color: #fff2c2;
+  box-shadow: inset 0 0 0 2px #c7ab68;
+}
+.menu-button.nes-btn::after {
+  box-shadow: inset -4px -4px #102c23;
+}
+.menu-button.nes-btn:is(:hover, :focus-visible) {
+  background: #f6d580;
+  color: #182f24;
+}
+.menu-index {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font:
+    17px/1 VT323,
+    monospace;
+  opacity: 0.82;
+}
+.menu-icon {
+  background: #ebdeb3;
+  border: 2px solid #121f19;
+  box-shadow: 2px 2px #10271f;
+  width: fit-content;
+  padding: 2px 5px;
+  margin: 0 auto 7px;
+}
+.menu-icon img {
+  display: block;
+}
+.game-modal .window-bar {
+  background: #1c3932;
+  border-bottom: 3px solid #d7ad59;
+  padding: 5px 10px 5px var(--pad);
+  margin-bottom: 16px;
+}
+.game-modal .window-bar .eyebrow {
+  color: #f9df96;
+}
+.game-modal {
+  background: #fff9e5;
+  box-shadow:
+    0 0 0 3px #c7ab68,
+    6px 7px #10271f;
+}
+.skill-details {
+  background: #f1ead0;
+  gap: 9px;
+}
+@container (min-width: 560px) {
+  .skill-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .skill-details .eyebrow,
+  .skill-description {
+    grid-column: 1/-1;
+  }
+  .skill-details .skill-level {
+    text-align: right;
+  }
+}
+@media (max-width: 850px) {
+  .game-header {
+    background-position: right bottom;
+  }
+  .menu-index {
+    font-size: 15px;
+    left: 5px;
+  }
+}
+@media (max-width: 540px) {
+  .game-header {
+    background-size: 145px auto;
+  }
+  .quest-card {
+    padding: 12px;
+  }
+  .quest-actions {
+    gap: 5px;
+  }
+  .quest-actions button {
+    font-size: 9px;
+    padding-inline: 7px;
+  }
+  .menu-button.nes-btn {
+    padding: 9px 0 12px;
+  }
+  .character-class {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-scene::before,
+  .portrait-scene::after {
+    animation: glint 2.8s steps(4) infinite alternate;
+  }
+  .portrait-scene::after {
+    animation-delay: -1.7s;
+  }
+  .guild-name::before {
+    animation: glint 1.6s steps(3) infinite alternate;
+  }
+  .stat-track {
+    animation: fill-track 0.55s steps(12) both;
+  }
+  .skill-details {
+    animation: enter 0.16s steps(4) both;
+  }
+  .menu-button.nes-btn:is(:hover, :focus-visible) .menu-icon {
+    animation: hop 0.5s steps(3) infinite alternate;
+  }
+  @keyframes glint {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes hop {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes fill-track {
+    from {
+      clip-path: inset(-5px 100% -5px -5px);
+    }
+    to {
+      clip-path: inset(-5px);
+    }
+  }
+}
+
+.sound-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.sound-panel button {
+  min-width: 88px;
+  min-height: 36px;
+  padding: 5px 9px;
+  background: #19382f;
+  color: #fff4ca;
+  font: 9px/1.5 var(--pixel);
+  border: 2px solid #adba93;
+  box-shadow: 3px 3px #0c201c;
+}
+.sound-panel button[aria-pressed="true"] {
+  color: #142d26;
+  background: #efd084;
+  border-color: #fff0bc;
+}
+.sound-panel button:disabled {
+  color: #bfc8b3;
+  border-color: #697e6a;
+  cursor: default;
+}
+.sound-panel button:enabled:hover,
+.sound-panel button:focus-visible {
+  outline: 2px solid #fff4ca;
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .sound-panel button { min-height: 44px; }
+}
+
+.sound-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.window-bar .sound-panel {
+  margin: 0 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.window-bar .sound-panel button {
+  min-width: 0;
+  padding-inline: 6px;
+  font-size: 8px;
+  gap: 4px;
+}
+.window-bar .close-button { flex-shrink: 0; }
+@media (max-width: 480px) {
+  .window-bar .eyebrow { display: none; }
+  .window-bar .sound-panel { margin: 0 auto 0 0; }
 }
