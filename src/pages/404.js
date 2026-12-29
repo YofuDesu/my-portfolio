@@ -1,49 +1,26 @@
 import * as React from "react"
 import { Link } from "gatsby"
 
-const pageStyles = {
-  color: "#232129",
-  padding: "96px",
-  fontFamily: "-apple-system, Roboto, sans-serif, serif",
-}
-const headingStyles = {
-  marginTop: 0,
-  marginBottom: 64,
-  maxWidth: 320,
-}
-
-const paragraphStyles = {
-  marginBottom: 48,
-}
-const codeStyles = {
-  color: "#8A6534",
-  padding: 4,
-  backgroundColor: "#FFF4DB",
-  fontSize: "1.25rem",
-  borderRadius: 4,
-}
-
-const NotFoundPage = () => {
+export default function NotFoundPage() {
   return (
-    <main style={pageStyles}>
-      <h1 style={headingStyles}>Page not found</h1>
-      <p style={paragraphStyles}>
-        Sorry 😔, we couldn’t find what you were looking for.
-        <br />
-        {process.env.NODE_ENV === "development" ? (
-          <>
-            <br />
-            Try creating a page in <code style={codeStyles}>src/pages/</code>.
-            <br />
-          </>
-        ) : null}
-        <br />
-        <Link to="/">Go home</Link>.
-      </p>
+    <main className="game-page">
+      <section className="game-container">
+        <header className="game-header">
+          <div>
+            <p className="eyebrow">ERROR 404</p>
+            <h1>OFF THE MAP</h1>
+          </div>
+        </header>
+        <p>
+          This page is missing. Return to the character sheet to pick another
+          quest.
+        </p>
+        <Link className="nes-btn menu-button" to="/">
+          BACK TO CHARACTER
+        </Link>
+      </section>
     </main>
   )
 }
 
-export default NotFoundPage
-
-export const Head = () => <title>Not found</title>
+export const Head = () => <title>Page not found | Briget John Gocotano</title>

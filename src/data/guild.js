@@ -2,16 +2,20 @@ const guildInfo = {
   status: "AVAILABLE FOR HIRE",
 
   currentQuest:
-    "Looking for a team where I can contribute my skills and collaborate on exciting projects. Open to opportunities in web development, game development, and software engineering.",
+    "I’m looking for a team to build web apps and APIs with. I’m also open to game projects.",
 
-  preferredRoles: ["FrontEnd", "FullStack", "Web Developer"],
+  preferredRoles: [
+    "Front-End Developer",
+    "Full-Stack Developer",
+    "Web Developer",
+  ],
 
   workSetup: ["Remote", "Davao City (On-Site)"],
 
   services: [
-    "Back end Development",
+    "Back-End Development",
     "REST API Development",
-    "Full Stack Web Apps",
+    "Full-Stack Web Apps",
     "Bug Fixes & Refactoring",
     "Portfolio & Dashboard Projects",
   ],
